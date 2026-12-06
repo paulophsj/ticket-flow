@@ -1,3 +1,14 @@
 spring:
-  application:
-    name: payment-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/ticket_flow?currentSchema=payment
+    username: postgres
+    password: password
+  jpa:
+    properties:
+      hibernate:
+        default_schema: payment
+  flyway:
+    enabled: true
+    schemas: payment
+    default-schema: payment
+    create-schemas: true

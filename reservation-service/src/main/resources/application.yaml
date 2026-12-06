@@ -1,3 +1,14 @@
 spring:
-  application:
-    name: reservation-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/ticket_flow?currentSchema=reservation
+    username: postgres
+    password: password
+  jpa:
+    properties:
+      hibernate:
+        default_schema: reservation
+  flyway:
+    enabled: true
+    schemas: reservation
+    default-schema: reservation
+    create-schemas: true

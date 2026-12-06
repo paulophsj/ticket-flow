@@ -1,3 +1,14 @@
 spring:
-  application:
-    name: ticket-notification-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/ticket_flow?currentSchema=ticket-notification
+    username: postgres
+    password: password
+  jpa:
+    properties:
+      hibernate:
+        default_schema: ticket-notification
+  flyway:
+    enabled: true
+    schemas: ticket-notification
+    default-schema: ticket-notification
+    create-schemas: true

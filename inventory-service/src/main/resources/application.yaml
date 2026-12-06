@@ -1,3 +1,14 @@
 spring:
-  application:
-    name: inventory-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/ticket_flow?currentSchema=inventory
+    username: postgres
+    password: password
+  jpa:
+    properties:
+      hibernate:
+        default_schema: inventory
+  flyway:
+    enabled: true
+    schemas: inventory
+    default-schema: inventory
+    create-schemas: true
