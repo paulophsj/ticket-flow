@@ -1,4 +1,13 @@
 spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        spring.json.add.type.headers: false
   datasource:
     url: jdbc:postgresql://postgres:5432/ticket_flow?currentSchema=inventory
     username: postgres
