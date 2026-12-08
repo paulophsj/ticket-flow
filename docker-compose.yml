@@ -5,6 +5,7 @@ services:
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_HEAP_OPTS: "-Xms512m -Xmx512m"
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
       KAFKA_LISTENERS: INTERNAL://:19092,CONTROLLER://:9093,EXTERNAL://0.0.0.0:9092
@@ -28,11 +29,18 @@ services:
   redis:
     image: redis:7-alpine
     container_name: redis
-    command: ["redis-server", "--appendonly", "yes"]
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+        limits:
+          cpus: "0.5"
+          memory: 512M
     restart: always
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -62,6 +70,8 @@ services:
     container_name: inventory
     build:
       context: ./inventory-service
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms768m -Xmx768m"
     ports:
       - "8080:8080"
     depends_on:
@@ -93,6 +103,8 @@ services:
     container_name: payment
     build:
       context: ./payment-service
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms512m -Xmx512m"
     ports:
       - "8081:8080"
     depends_on:
@@ -124,6 +136,8 @@ services:
     container_name: reservation
     build:
       context: ./reservation-service
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms768m -Xmx768m"
     ports:
       - "8082:8080"
     depends_on:
@@ -155,6 +169,8 @@ services:
     container_name: ticket-notification
     build:
       context: ./ticket-notification-service
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms512m -Xmx512m"
     ports:
       - "8083:8080"
     depends_on:
