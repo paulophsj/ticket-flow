@@ -1,9 +1,21 @@
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_type t
+        JOIN pg_namespace n ON n.oid = t.typnamespace
+        WHERE t.typname = 'reservation_status'
+          AND n.nspname = current_schema()
+    ) THEN
 CREATE TYPE reservation_status AS ENUM (
-    'RESERVED',
-    'CONFIRMED',
-    'RELEASED',
-    'EXPIRED'
-);
+            'RESERVED',
+            'CONFIRMED',
+            'RELEASED',
+            'EXPIRED'
+        );
+END IF;
+END
+$$;
 
 CREATE TABLE IF NOT EXISTS ticket_inventories (
     id UUID PRIMARY KEY,
