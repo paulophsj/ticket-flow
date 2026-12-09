@@ -8,6 +8,13 @@ spring:
       properties:
         enable.idempotence: true
         spring.json.add.type.headers: false
+    consumer:
+      group-id: inventory
+      auto-offset-reset: earliest
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.value.default.type: com.example.inventory_service.dto.CreateInventoryReservationRequest
+        spring.json.trusted.packages: com.example.inventory_service.dto
   datasource:
     url: jdbc:postgresql://postgres:5432/ticket_flow?currentSchema=inventory
     username: postgres
