@@ -2,7 +2,7 @@ package com.example.inventory_service.controller;
 
 import com.example.inventory_service.dto.CreateTicketInventoryRequest;
 import com.example.inventory_service.dto.TicketInventoryResponse;
-import com.example.inventory_service.services.TicketInventoryService;
+import com.example.inventory_service.service.TicketInventoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -14,17 +14,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/ticket")
+@RequestMapping("/ticket-inventories")
 public class TicketInventoryController {
     private final TicketInventoryService ticketInventoryService;
 
     @PostMapping
-    public ResponseEntity<TicketInventoryResponse> createTicket(
+    public ResponseEntity<TicketInventoryResponse> create(
             @RequestBody
             @Valid
             CreateTicketInventoryRequest request
     ) {
-        TicketInventoryResponse response = ticketInventoryService.createTicket(request);
+        TicketInventoryResponse response = ticketInventoryService.create(request);
         return new ResponseEntity<TicketInventoryResponse>(response, HttpStatus.CREATED);
     }
 }

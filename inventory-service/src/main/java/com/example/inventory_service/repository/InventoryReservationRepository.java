@@ -1,4 +1,4 @@
-package com.example.inventory_service.repositories;
+package com.example.inventory_service.repository;
 
 import com.example.inventory_service.model.InventoryReservation;
 import org.springframework.data.jpa.repository.JpaRepository;

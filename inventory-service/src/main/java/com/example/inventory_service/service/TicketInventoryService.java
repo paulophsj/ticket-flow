@@ -1,10 +1,10 @@
-package com.example.inventory_service.services;
+package com.example.inventory_service.service;
 
 import com.example.inventory_service.dto.CreateTicketInventoryRequest;
 import com.example.inventory_service.dto.TicketInventoryResponse;
 import com.example.inventory_service.model.TicketInventory;
 import com.example.inventory_service.producer.TicketInventoryProducer;
-import com.example.inventory_service.repositories.TicketInventoryRepository;
+import com.example.inventory_service.repository.TicketInventoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +16,7 @@ public class TicketInventoryService {
     private final TicketInventoryProducer producer;
 
     @Transactional
-    public TicketInventoryResponse createTicket(CreateTicketInventoryRequest request){
+    public TicketInventoryResponse create(CreateTicketInventoryRequest request){
         TicketInventory inventory = new TicketInventory(
                 request.eventId(),
                 request.tierName(),

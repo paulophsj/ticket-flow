@@ -1,7 +1,7 @@
 package com.example.inventory_service.producer;
 
 import com.example.inventory_service.configuration.KafkaTopicConfig;
-import com.example.inventory_service.dto.ReservationResponse;
+import com.example.inventory_service.dto.InventoryReservationResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
@@ -10,9 +10,9 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class InventoryReservationProducer {
 
-    private final KafkaTemplate<String, ReservationResponse> kafkaTemplate;
+    private final KafkaTemplate<String, InventoryReservationResponse> kafkaTemplate;
 
-    public void publish(ReservationResponse reservation) {
+    public void publish(InventoryReservationResponse reservation) {
         kafkaTemplate.send(KafkaTopicConfig.INVENTORY_RESERVATION_TOPIC, reservation.reservationId().toString(), reservation);
     }
 }

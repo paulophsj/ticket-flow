@@ -1,12 +1,12 @@
-package com.example.inventory_service.services;
+package com.example.inventory_service.service;
 
-import com.example.inventory_service.dto.CreateReservationRequest;
-import com.example.inventory_service.dto.ReservationResponse;
+import com.example.inventory_service.dto.CreateInventoryReservationRequest;
+import com.example.inventory_service.dto.InventoryReservationResponse;
 import com.example.inventory_service.model.InventoryReservation;
 import com.example.inventory_service.model.TicketInventory;
 import com.example.inventory_service.producer.InventoryReservationProducer;
-import com.example.inventory_service.repositories.InventoryReservationRepository;
-import com.example.inventory_service.repositories.TicketInventoryRepository;
+import com.example.inventory_service.repository.InventoryReservationRepository;
+import com.example.inventory_service.repository.TicketInventoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -24,7 +24,7 @@ public class InventoryReservationService {
     private final InventoryReservationProducer producer;
 
     @Transactional
-    public ReservationResponse createReservation(CreateReservationRequest request){
+    public InventoryReservationResponse create(CreateInventoryReservationRequest request){
         TicketInventory inventory = ticketInventoryRepository.findById(request.ticketInventoryId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Inventory not found"));
 
@@ -39,7 +39,7 @@ public class InventoryReservationService {
         );
         reservationRepository.save(reservation);
 
-        ReservationResponse response = new ReservationResponse(reservation);
+        InventoryReservationResponse response = new InventoryReservationResponse(reservation);
         producer.publish(response);
         return response;
     }

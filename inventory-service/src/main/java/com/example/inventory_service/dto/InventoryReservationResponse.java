@@ -5,14 +5,14 @@ import com.example.inventory_service.model.InventoryReservation;
 import java.time.Instant;
 import java.util.UUID;
 
-public record ReservationResponse(
+public record InventoryReservationResponse(
         UUID reservationId,
         UUID ticketInventoryId,
         int quantity,
         ReservationStatus status,
         Instant expiresAt
 ) {
-    public ReservationResponse(InventoryReservation reservation) {
+    public InventoryReservationResponse(InventoryReservation reservation) {
         this(
                 reservation.getReservationId(),
                 reservation.getTicketInventory().getId(),
