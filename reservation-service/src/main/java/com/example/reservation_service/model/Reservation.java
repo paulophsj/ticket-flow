@@ -2,10 +2,7 @@ package com.example.reservation_service.model;
 
 import com.example.reservation_service.model.base.AuditingEntity;
 import com.example.reservation_service.enums.ReservationStatus;
-import jakarta.persistence.Column;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,6 +12,7 @@ import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
 import java.time.Instant;
 import java.util.UUID;
 
+@Entity
 @Getter
 @Table(name = "reservations")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
