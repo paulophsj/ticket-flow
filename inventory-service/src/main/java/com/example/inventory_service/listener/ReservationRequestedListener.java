@@ -12,7 +12,10 @@ import org.springframework.stereotype.Component;
 public class ReservationRequestedListener {
     private final InventoryReservationService inventoryReservationService;
 
-    @KafkaListener(topics = KafkaTopicConfig.RESERVATION_REQUESTED_TOPIC)
+    @KafkaListener(
+            topics = KafkaTopicConfig.RESERVATION_REQUESTED_TOPIC,
+            properties = "spring.json.value.default.type=com.example.inventory_service.dto.ReservationRequestedMessage"
+    )
     public void onReservationRequested(ReservationRequestedMessage request){
         inventoryReservationService.create(request);
     }
