@@ -9,6 +9,7 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>event-service</module>
         <module>inventory-service</module>
         <module>payment-service</module>
         <module>reservation-service</module>

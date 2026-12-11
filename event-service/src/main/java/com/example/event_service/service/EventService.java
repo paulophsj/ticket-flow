@@ -1,0 +1,80 @@
+package com.example.event_service.service;
+
+import com.example.event_service.dto.CreateEventRequest;
+import com.example.event_service.dto.EventResponse;
+import com.example.event_service.dto.UpdateEventRequest;
+import com.example.event_service.model.Event;
+import com.example.event_service.producer.EventProducer;
+import com.example.event_service.repository.EventRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class EventService {
+    private final EventProducer producer;
+    private final EventRepository repository;
+
+    public EventResponse create(CreateEventRequest request){
+        Event event = new Event(
+                request.name(),
+                request.description(),
+                request.venue(),
+                request.city(),
+                request.startsAt(),
+                Instant.now()
+        );
+        repository.save(event);
+
+        EventResponse response = new EventResponse(event);
+        producer.publish(response);
+        return response;
+    }
+
+    @Transactional
+    public EventResponse update(UUID eventId, UpdateEventRequest request){
+        Event event = findEvent(eventId);
+
+        event.update(
+                request.name(),
+                request.description(),
+                request.venue(),
+                request.city(),
+                request.startsAt(),
+                Instant.now()
+        );
+
+        return publishChange(event);
+    }
+
+    @Transactional
+    public EventResponse publish(UUID eventId){
+        Event event = findEvent(eventId);
+        event.publish(Instant.now());
+        return publishChange(event);
+    }
+
+    @Transactional
+    public EventResponse cancel(UUID eventId){
+        Event event = findEvent(eventId);
+        event.cancel(Instant.now());
+        return publishChange(event);
+    }
+
+    private Event findEvent(UUID eventId){
+        return repository.findById(eventId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
+    }
+
+    private EventResponse publishChange(Event event){
+        EventResponse response = new EventResponse(event);
+        producer.publish(response);
+        return response;
+    }
+}
