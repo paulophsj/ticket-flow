@@ -17,7 +17,7 @@ public record TicketInventoryResponse(
     public TicketInventoryResponse(TicketInventory inventory) {
         this(
                 inventory.getId(),
-                inventory.getEventId(),
+                inventory.getPublishedEvent().getEventId(),
                 inventory.getTierName(),
                 inventory.getTotalQuantity(),
                 inventory.getAvailableQuantity(),

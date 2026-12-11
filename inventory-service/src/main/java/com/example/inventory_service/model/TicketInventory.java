@@ -3,9 +3,11 @@ package com.example.inventory_service.model;
 import com.example.inventory_service.model.base.AuditingEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
-import java.util.UUID;
 
 import lombok.*;
 
@@ -15,8 +17,9 @@ import lombok.*;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class TicketInventory extends AuditingEntity {
 
-    @Column(name = "event_id", nullable = false)
-    private UUID eventId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "event_id", nullable = false)
+    private PublishedEvent publishedEvent;
 
     @Column(name = "tier_name", nullable = false, length = 100)
     private String tierName;
@@ -36,9 +39,9 @@ public class TicketInventory extends AuditingEntity {
     @Column(name = "price", nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
-    public TicketInventory(UUID eventId, String tierName, int totalQuantity, BigDecimal price) {
-        if (eventId == null) {
-            throw new IllegalArgumentException("Event id is required");
+    public TicketInventory(PublishedEvent publishedEvent, String tierName, int totalQuantity, BigDecimal price) {
+        if (publishedEvent == null) {
+            throw new IllegalArgumentException("Published event is required");
         }
         if (tierName == null || tierName.isBlank()) {
             throw new IllegalArgumentException("Tier name is required");
@@ -49,7 +52,7 @@ public class TicketInventory extends AuditingEntity {
         if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Price must be zero or greater");
         }
-        this.eventId = eventId;
+        this.publishedEvent = publishedEvent;
         this.tierName = tierName;
         this.totalQuantity = totalQuantity;
         this.availableQuantity = totalQuantity;
