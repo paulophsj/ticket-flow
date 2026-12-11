@@ -1,6 +1,6 @@
 package com.example.inventory_service.service;
 
-import com.example.inventory_service.dto.CreateInventoryReservationRequest;
+import com.example.inventory_service.dto.ReservationRequestedMessage;
 import com.example.inventory_service.dto.InventoryReservationResponse;
 import com.example.inventory_service.model.InventoryReservation;
 import com.example.inventory_service.model.TicketInventory;
@@ -24,7 +24,7 @@ public class InventoryReservationService {
     private final InventoryReservationProducer producer;
 
     @Transactional
-    public InventoryReservationResponse create(CreateInventoryReservationRequest request){
+    public InventoryReservationResponse create(ReservationRequestedMessage request){
         TicketInventory inventory = ticketInventoryRepository.findById(request.ticketInventoryId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Inventory not found"));
 

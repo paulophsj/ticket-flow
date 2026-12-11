@@ -1,7 +1,7 @@
 package com.example.inventory_service.listener;
 
 import com.example.inventory_service.configuration.KafkaTopicConfig;
-import com.example.inventory_service.dto.CreateInventoryReservationRequest;
+import com.example.inventory_service.dto.ReservationRequestedMessage;
 import com.example.inventory_service.service.InventoryReservationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -13,7 +13,7 @@ public class ReservationRequestedListener {
     private final InventoryReservationService inventoryReservationService;
 
     @KafkaListener(topics = KafkaTopicConfig.RESERVATION_REQUESTED_TOPIC)
-    public void onReservationRequested(CreateInventoryReservationRequest request){
+    public void onReservationRequested(ReservationRequestedMessage request){
         inventoryReservationService.create(request);
     }
 }
