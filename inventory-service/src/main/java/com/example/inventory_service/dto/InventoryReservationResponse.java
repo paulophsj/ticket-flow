@@ -1,6 +1,7 @@
 package com.example.inventory_service.dto;
 
-import com.example.inventory_service.enums.ReservationStatus;
+import com.example.inventory_service.enums.InventoryReservationStatus;
+
 import com.example.inventory_service.model.InventoryReservation;
 import java.time.Instant;
 import java.util.UUID;
@@ -9,7 +10,7 @@ public record InventoryReservationResponse(
         UUID reservationId,
         UUID ticketInventoryId,
         int quantity,
-        ReservationStatus status,
+        InventoryReservationStatus status,
         Instant expiresAt
 ) {
     public InventoryReservationResponse(InventoryReservation reservation) {
@@ -17,8 +18,18 @@ public record InventoryReservationResponse(
                 reservation.getReservationId(),
                 reservation.getTicketInventory().getId(),
                 reservation.getQuantity(),
-                reservation.getStatus(),
+                InventoryReservationStatus.valueOf(reservation.getStatus().name()),
                 reservation.getExpiresAt()
+        );
+    }
+
+    public static InventoryReservationResponse rejected(ReservationRequestedMessage request) {
+        return new InventoryReservationResponse(
+                request.reservationId(),
+                request.ticketInventoryId(),
+                request.quantity(),
+                InventoryReservationStatus.REJECTED,
+                null
         );
     }
 }
