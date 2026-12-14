@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -45,6 +46,15 @@ public class InventoryReservationService {
         reservationRepository.save(reservation);
 
         return publish(new InventoryReservationResponse(reservation));
+    }
+
+    @Transactional
+    public void cancel(UUID reservationId){
+        reservationRepository.findByReservationIdAndStatus(reservationId, ReservationStatus.RESERVED)
+                .ifPresent(reservation -> {
+                    reservation.release();
+                    publish(new InventoryReservationResponse(reservation));
+                });
     }
 
     @Transactional
