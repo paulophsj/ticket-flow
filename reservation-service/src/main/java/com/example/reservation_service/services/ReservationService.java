@@ -1,10 +1,8 @@
 package com.example.reservation_service.services;
 
 import com.example.reservation_service.dto.CreateReservationRequest;
-import com.example.reservation_service.dto.CreateReservationReserveRequest;
 import com.example.reservation_service.dto.ReservationRequestedMessage;
 import com.example.reservation_service.dto.ReservationResponse;
-import com.example.reservation_service.enums.ReservationStatus;
 import com.example.reservation_service.model.Reservation;
 import com.example.reservation_service.producer.ReservationProducer;
 import com.example.reservation_service.repository.ReservationRepository;
@@ -15,7 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -38,52 +35,33 @@ public class ReservationService {
         producer.publish(new ReservationRequestedMessage(reservation));
         return new ReservationResponse(reservation);
     }
-    /// Second Option: One Method, Several
-    public record ReservationStatusChanged(
-            UUID reservationId,
-            ReservationStatus status,
-            Instant expiresAt
-    ){}
 
-    @Transactional
-    public void reservationStatusChange(ReservationStatusChanged reservationStatusChanged){
-        if(
-                reservationStatusChanged.status == ReservationStatus.RESERVED
-                && reservationStatusChanged.expiresAt == null
-        ){
-            throw new IllegalArgumentException("Expired at is required");
-        }
-
-        Reservation reservation = findReservation(reservationStatusChanged.reservationId);
-
-        switch (reservationStatusChanged.status()){
-            case REJECTED -> reservation.reject();
-            case CONFIRMED -> reservation.confirm();
-            case CANCELLED -> reservation.cancel();
-            case RESERVED -> reservation.reserve(reservationStatusChanged.expiresAt);
-        }
-    }
-
-    /// First Option: Method per Method
-    @Transactional
-    public void reserve(CreateReservationReserveRequest request){
-        Reservation reservation = findReservation(request.reservationId());
-        reservation.reserve(request.expiresAt());
+    @Transactional(readOnly = true)
+    public ReservationResponse findById(UUID reservationId) {
+        return new ReservationResponse(findReservation(reservationId));
     }
 
     @Transactional
-    public void reject(UUID reservationId){
-        Reservation reservation = findReservation(reservationId);
-        reservation.reject();
+    public void reserve(UUID reservationId, Instant expiresAt) {
+        findReservation(reservationId).reserve(expiresAt);
     }
 
     @Transactional
-    public void confirm(UUID reservationId){
-        Reservation reservation = findReservation(reservationId);
-        reservation.confirm();
+    public void reject(UUID reservationId) {
+        findReservation(reservationId).reject();
     }
 
-    public Reservation findReservation(UUID id){
+    @Transactional
+    public void confirm(UUID reservationId) {
+        findReservation(reservationId).confirm();
+    }
+
+    @Transactional
+    public void cancel(UUID reservationId) {
+        findReservation(reservationId).cancel();
+    }
+
+    private Reservation findReservation(UUID id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found"));
     }
