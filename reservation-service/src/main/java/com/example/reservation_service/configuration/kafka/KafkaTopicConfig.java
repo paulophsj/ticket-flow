@@ -9,6 +9,7 @@ import org.springframework.kafka.config.TopicBuilder;
 public class KafkaTopicConfig {
 
     public static final String RESERVATION_TOPIC = "reservation-lifecycle-events";
+    public static final String INVENTORY_RESERVATION_TOPIC = "inventory-reservation-events";
 
     @Bean
     public NewTopic reservationTopic(){
