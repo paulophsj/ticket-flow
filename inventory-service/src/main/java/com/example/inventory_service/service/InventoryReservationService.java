@@ -2,6 +2,7 @@ package com.example.inventory_service.service;
 
 import com.example.inventory_service.dto.ReservationRequestedMessage;
 import com.example.inventory_service.dto.InventoryReservationResponse;
+import com.example.inventory_service.enums.ReservationStatus;
 import com.example.inventory_service.model.InventoryReservation;
 import com.example.inventory_service.model.TicketInventory;
 import com.example.inventory_service.producer.InventoryReservationProducer;
@@ -44,6 +45,18 @@ public class InventoryReservationService {
         reservationRepository.save(reservation);
 
         return publish(new InventoryReservationResponse(reservation));
+    }
+
+    @Transactional
+    public void expireReservations(){
+        Instant now = Instant.now();
+
+        reservationRepository
+                .findByStatusAndExpiresAtBefore(ReservationStatus.RESERVED, now)
+                .forEach(reservation -> {
+                    reservation.expire(now);
+                    publish(new InventoryReservationResponse(reservation));
+                });
     }
 
     private InventoryReservationResponse publish(InventoryReservationResponse response) {

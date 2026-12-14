@@ -30,3 +30,6 @@ spring:
     schemas: inventory
     default-schema: inventory
     create-schemas: true
+  threads:
+    virtual:
+      enabled: true
