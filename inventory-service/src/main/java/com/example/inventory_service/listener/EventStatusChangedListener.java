@@ -2,8 +2,7 @@ package com.example.inventory_service.listener;
 
 import com.example.inventory_service.configuration.KafkaTopicConfig;
 import com.example.inventory_service.dto.EventStatusChangedMessage;
-import com.example.inventory_service.model.PublishedEvent;
-import com.example.inventory_service.repository.PublishedEventRepository;
+import com.example.inventory_service.service.PublishedEventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
@@ -11,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class EventStatusChangedListener {
-    private final PublishedEventRepository publishedEventRepository;
+    private final PublishedEventService publishedEventService;
 
     @KafkaListener(
             topics = KafkaTopicConfig.EVENT_TOPIC,
@@ -19,11 +18,8 @@ public class EventStatusChangedListener {
     )
     public void onEventStatusChanged(EventStatusChangedMessage message) {
         switch (message.status()) {
-            case "PUBLISHED" -> publishedEventRepository.save(new PublishedEvent(message.id()));
-            case "CANCELLED" -> publishedEventRepository.findById(message.id()).ifPresent(event -> {
-                event.cancel();
-                publishedEventRepository.save(event);
-            });
+            case PUBLISHED -> publishedEventService.publish(message.id());
+            case CANCELLED -> publishedEventService.cancel(message.id());
             default -> { }
         }
     }

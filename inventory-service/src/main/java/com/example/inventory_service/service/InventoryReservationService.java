@@ -8,10 +8,8 @@ import com.example.inventory_service.producer.InventoryReservationProducer;
 import com.example.inventory_service.repository.InventoryReservationRepository;
 import com.example.inventory_service.repository.TicketInventoryRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -26,7 +24,13 @@ public class InventoryReservationService {
     @Transactional
     public InventoryReservationResponse create(ReservationRequestedMessage request){
         TicketInventory inventory = ticketInventoryRepository.findById(request.ticketInventoryId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Inventory not found"));
+                .orElse(null);
+
+        if (inventory == null
+                || inventory.getPublishedEvent().isCancelled()
+                || !inventory.canReserve(request.quantity())) {
+            return publish(InventoryReservationResponse.rejected(request));
+        }
 
         Instant now = Instant.now();
 
@@ -39,7 +43,10 @@ public class InventoryReservationService {
         );
         reservationRepository.save(reservation);
 
-        InventoryReservationResponse response = new InventoryReservationResponse(reservation);
+        return publish(new InventoryReservationResponse(reservation));
+    }
+
+    private InventoryReservationResponse publish(InventoryReservationResponse response) {
         producer.publish(response);
         return response;
     }

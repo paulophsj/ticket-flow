@@ -7,8 +7,13 @@ import com.example.reservation_service.model.Reservation;
 import com.example.reservation_service.producer.ReservationProducer;
 import com.example.reservation_service.repository.ReservationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.Instant;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -29,5 +34,35 @@ public class ReservationService {
 
         producer.publish(new ReservationRequestedMessage(reservation));
         return new ReservationResponse(reservation);
+    }
+
+    @Transactional(readOnly = true)
+    public ReservationResponse findById(UUID reservationId) {
+        return new ReservationResponse(findReservation(reservationId));
+    }
+
+    @Transactional
+    public void reserve(UUID reservationId, Instant expiresAt) {
+        findReservation(reservationId).reserve(expiresAt);
+    }
+
+    @Transactional
+    public void reject(UUID reservationId) {
+        findReservation(reservationId).reject();
+    }
+
+    @Transactional
+    public void confirm(UUID reservationId) {
+        findReservation(reservationId).confirm();
+    }
+
+    @Transactional
+    public void cancel(UUID reservationId) {
+        findReservation(reservationId).cancel();
+    }
+
+    private Reservation findReservation(UUID id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found"));
     }
 }

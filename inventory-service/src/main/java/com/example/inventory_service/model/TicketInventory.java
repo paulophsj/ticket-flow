@@ -61,9 +61,13 @@ public class TicketInventory extends AuditingEntity {
         this.price = price;
     }
 
+    public boolean canReserve(int quantity) {
+        return quantity > 0 && availableQuantity >= quantity;
+    }
+
     public void reserve(int quantity) {
         requirePositive(quantity);
-        if (availableQuantity < quantity) {
+        if (!canReserve(quantity)) {
             throw new IllegalStateException("Insufficient available tickets");
         }
         availableQuantity -= quantity;

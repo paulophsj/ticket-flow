@@ -8,9 +8,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/reservation")
@@ -25,5 +29,10 @@ public class ReservationController {
             CreateReservationRequest request
     ){
         return new ResponseEntity<ReservationResponse>(service.create(request), HttpStatus.OK);
+    }
+
+    @GetMapping("/{reservationId}")
+    public ResponseEntity<ReservationResponse> findById(@PathVariable UUID reservationId){
+        return ResponseEntity.ok(service.findById(reservationId));
     }
 }
