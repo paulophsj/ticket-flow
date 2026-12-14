@@ -17,6 +17,10 @@ public class ReservationRequestedListener {
             properties = "spring.json.value.default.type=com.example.inventory_service.dto.ReservationRequestedMessage"
     )
     public void onReservationRequested(ReservationRequestedMessage request){
-        inventoryReservationService.create(request);
+        switch (request.status()) {
+            case PENDING -> inventoryReservationService.create(request);
+            case CANCELLED -> inventoryReservationService.cancel(request.reservationId());
+            default -> { }
+        }
     }
 }
