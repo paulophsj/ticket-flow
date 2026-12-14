@@ -21,6 +21,7 @@ public class InventoryReservationListener {
             case RESERVED -> reservationService.reserve(message.reservationId(), message.expiresAt());
             case REJECTED -> reservationService.reject(message.reservationId());
             case RELEASED -> reservationService.release(message.reservationId());
+            case EXPIRED -> reservationService.expired(message.reservationId());
             default -> { }
         }
     }

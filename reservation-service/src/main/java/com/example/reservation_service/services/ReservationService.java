@@ -77,6 +77,11 @@ public class ReservationService {
         }
     }
 
+    @Transactional
+    public void expired(UUID reservationId){
+        findReservation(reservationId).expire();
+    }
+
     private Reservation findReservation(UUID id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found"));
