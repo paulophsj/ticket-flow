@@ -3,6 +3,7 @@ package com.example.reservation_service.services;
 import com.example.reservation_service.dto.CreateReservationRequest;
 import com.example.reservation_service.dto.ReservationRequestedMessage;
 import com.example.reservation_service.dto.ReservationResponse;
+import com.example.reservation_service.enums.ReservationStatus;
 import com.example.reservation_service.model.Reservation;
 import com.example.reservation_service.producer.ReservationProducer;
 import com.example.reservation_service.repository.ReservationRepository;
@@ -57,8 +58,23 @@ public class ReservationService {
     }
 
     @Transactional
-    public void cancel(UUID reservationId) {
-        findReservation(reservationId).cancel();
+    public ReservationResponse cancel(UUID reservationId) {
+        Reservation reservation = findReservation(reservationId);
+        try {
+            reservation.cancel();
+        } catch (IllegalStateException exception) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage());
+        }
+        producer.publish(new ReservationRequestedMessage(reservation));
+        return new ReservationResponse(reservation);
+    }
+
+    @Transactional
+    public void release(UUID reservationId) {
+        Reservation reservation = findReservation(reservationId);
+        if (reservation.getStatus() != ReservationStatus.CANCELLED) {
+            reservation.cancel();
+        }
     }
 
     private Reservation findReservation(UUID id) {

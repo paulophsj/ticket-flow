@@ -35,4 +35,9 @@ public class ReservationController {
     public ResponseEntity<ReservationResponse> findById(@PathVariable UUID reservationId){
         return ResponseEntity.ok(service.findById(reservationId));
     }
+
+    @PostMapping("/{reservationId}/cancel")
+    public ResponseEntity<ReservationResponse> cancel(@PathVariable UUID reservationId){
+        return ResponseEntity.ok(service.cancel(reservationId));
+    }
 }
