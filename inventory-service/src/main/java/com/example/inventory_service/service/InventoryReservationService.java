@@ -75,18 +75,14 @@ public class InventoryReservationService {
                 .findByReservationIdAndStatus(request.reservationId(), ReservationStatus.RESERVED)
                 .orElse(null);
 
-        TicketInventory newInventory = ticketInventoryRepository
-                .findById(request.ticketInventoryId())
-                .orElse(null);
+        if (reservation == null) return;
 
-        if (newInventory == null || reservation == null) return;
-
-        if(reservation.isExpired(Instant.now()) || !reservation.canChangeTo(newInventory, request.quantity())){
-            publish(InventoryReservationResponse.changeRejected(request));
+        if (reservation.isExpired(Instant.now()) || !reservation.canChangeQuantity(request.quantity())) {
+            publish(InventoryReservationResponse.changeRejected(reservation));
             return;
         }
 
-        reservation.changeTo(newInventory, request.quantity());
+        reservation.changeQuantity(request.quantity());
         publish(InventoryReservationResponse.changed(reservation));
     }
 

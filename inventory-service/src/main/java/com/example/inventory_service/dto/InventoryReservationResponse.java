@@ -33,13 +33,13 @@ public record InventoryReservationResponse(
         );
     }
 
-    public static InventoryReservationResponse changeRejected(ReservationRequestedMessage request) {
+    public static InventoryReservationResponse changeRejected(InventoryReservation reservation) {
         return new InventoryReservationResponse(
-                request.reservationId(),
-                request.ticketInventoryId(),
-                request.quantity(),
+                reservation.getReservationId(),
+                reservation.getTicketInventory().getId(),
+                reservation.getQuantity(),
                 InventoryReservationStatus.CHANGE_REJECTED,
-                null);
+                reservation.getExpiresAt());
     }
 
     public static InventoryReservationResponse changed(InventoryReservation reservation) {

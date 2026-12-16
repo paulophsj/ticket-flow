@@ -85,15 +85,14 @@ public class InventoryReservation extends AuditingEntity {
         status = ReservationStatus.EXPIRED;
     }
 
-    public boolean canChangeTo(TicketInventory newInventory, int newQuantity){
-        return newInventory.getAvailableQuantity() >= newQuantity;
+    public boolean canChangeQuantity(int newQuantity){
+        return ticketInventory.getAvailableQuantity() + quantity >= newQuantity;
     }
 
-    public void changeTo(TicketInventory newInventory, int newQuantity){
+    public void changeQuantity(int newQuantity){
         requireReserved("changed");
         ticketInventory.release(quantity);
-        newInventory.reserve(newQuantity);
-        this.ticketInventory = newInventory;
+        ticketInventory.reserve(newQuantity);
         this.quantity = newQuantity;
     }
 
