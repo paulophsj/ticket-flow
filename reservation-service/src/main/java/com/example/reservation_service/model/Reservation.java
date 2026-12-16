@@ -79,14 +79,18 @@ public class Reservation extends AuditingEntity {
         this.status = ReservationStatus.CANCELLED;
     }
 
+    public void release() {
+        requireReservedOrChanging("released");
+        this.status = ReservationStatus.CANCELLED;
+    }
+
     public void expire() {
-        requireStatus(ReservationStatus.RESERVED, "expired");
+        requireReservedOrChanging("expired");
         this.status = ReservationStatus.EXPIRED;
     }
 
     public void change(ChangeReservationRequest reservationRequest) {
         requireStatus(ReservationStatus.RESERVED, "changed");
-        this.ticketInventoryId = reservationRequest.ticketInventoryId();
         this.quantity = reservationRequest.quantity();
         this.status = ReservationStatus.CHANGE_REQUESTED;
     }
@@ -96,11 +100,16 @@ public class Reservation extends AuditingEntity {
         this.status = ReservationStatus.RESERVED;
     }
 
-    public void changeRejected(UUID ticketInventoryId, Integer quantity){
+    public void changeRejected(Integer quantity){
         requireStatus(ReservationStatus.CHANGE_REQUESTED, "rejected changed");
-        this.ticketInventoryId = ticketInventoryId;
         this.quantity = quantity;
         this.status = ReservationStatus.RESERVED;
+    }
+
+    private void requireReservedOrChanging(String action) {
+        if (this.status != ReservationStatus.CHANGE_REQUESTED) {
+            requireStatus(ReservationStatus.RESERVED, action);
+        }
     }
 
     private void requireStatus(ReservationStatus expected, String action) {

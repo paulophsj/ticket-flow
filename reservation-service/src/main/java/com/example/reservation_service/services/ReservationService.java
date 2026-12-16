@@ -74,14 +74,15 @@ public class ReservationService {
     public void release(UUID reservationId) {
         Reservation reservation = findReservation(reservationId);
         if (reservation.getStatus() != ReservationStatus.CANCELLED) {
-            reservation.cancel();
+            reservation.release();
         }
     }
 
     @Transactional
     public void expired(UUID reservationId) {
         Reservation reservation = findReservation(reservationId);
-        if (reservation.getStatus() == ReservationStatus.RESERVED) {
+        if (reservation.getStatus() == ReservationStatus.RESERVED
+                || reservation.getStatus() == ReservationStatus.CHANGE_REQUESTED) {
             reservation.expire();
         }
     }
@@ -104,8 +105,8 @@ public class ReservationService {
     }
 
     @Transactional
-    public void changeRejected(UUID reservationId, UUID ticketInventoryId, Integer quantity){
-        findReservation(reservationId).changeRejected(ticketInventoryId, quantity);
+    public void changeRejected(UUID reservationId, Integer quantity){
+        findReservation(reservationId).changeRejected(quantity);
     }
 
     private Reservation findReservation(UUID id) {
