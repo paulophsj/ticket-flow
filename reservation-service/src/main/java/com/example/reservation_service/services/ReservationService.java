@@ -6,9 +6,9 @@ import com.example.reservation_service.dto.ReservationRequestedMessage;
 import com.example.reservation_service.dto.ReservationResponse;
 import com.example.reservation_service.enums.ReservationStatus;
 import com.example.reservation_service.model.Reservation;
-import com.example.reservation_service.producer.ReservationProducer;
 import com.example.reservation_service.repository.ReservationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,7 +20,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class ReservationService {
-    private final ReservationProducer producer;
+    private final ApplicationEventPublisher events;
     private final ReservationRepository repository;
 
     @Transactional
@@ -34,7 +34,7 @@ public class ReservationService {
         );
         repository.save(reservation);
 
-        producer.publish(new ReservationRequestedMessage(reservation));
+        events.publishEvent(new ReservationRequestedMessage(reservation));
         return new ReservationResponse(reservation);
     }
 
@@ -66,7 +66,7 @@ public class ReservationService {
         } catch (IllegalStateException exception) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage());
         }
-        producer.publish(new ReservationRequestedMessage(reservation));
+        events.publishEvent(new ReservationRequestedMessage(reservation));
         return new ReservationResponse(reservation);
     }
 
@@ -95,7 +95,7 @@ public class ReservationService {
         } catch (IllegalStateException exception) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage());
         }
-        producer.publish(new ReservationRequestedMessage(reservation));
+        events.publishEvent(new ReservationRequestedMessage(reservation));
         return new ReservationResponse(reservation);
     }
 
