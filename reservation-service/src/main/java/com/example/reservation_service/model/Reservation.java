@@ -1,5 +1,6 @@
 package com.example.reservation_service.model;
 
+import com.example.reservation_service.dto.ChangeReservationRequest;
 import com.example.reservation_service.model.base.AuditingEntity;
 import com.example.reservation_service.enums.ReservationStatus;
 import jakarta.persistence.*;
@@ -81,6 +82,25 @@ public class Reservation extends AuditingEntity {
     public void expire() {
         requireStatus(ReservationStatus.RESERVED, "expired");
         this.status = ReservationStatus.EXPIRED;
+    }
+
+    public void change(ChangeReservationRequest reservationRequest) {
+        requireStatus(ReservationStatus.RESERVED, "changed");
+        this.ticketInventoryId = reservationRequest.ticketInventoryId();
+        this.quantity = reservationRequest.quantity();
+        this.status = ReservationStatus.CHANGE_REQUESTED;
+    }
+
+    public void changeAccepted(){
+        requireStatus(ReservationStatus.CHANGE_REQUESTED, "accepted changed");
+        this.status = ReservationStatus.RESERVED;
+    }
+
+    public void changeRejected(UUID ticketInventoryId, Integer quantity){
+        requireStatus(ReservationStatus.CHANGE_REQUESTED, "rejected changed");
+        this.ticketInventoryId = ticketInventoryId;
+        this.quantity = quantity;
+        this.status = ReservationStatus.RESERVED;
     }
 
     private void requireStatus(ReservationStatus expected, String action) {

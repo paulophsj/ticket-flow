@@ -1,5 +1,6 @@
 package com.example.reservation_service.services;
 
+import com.example.reservation_service.dto.ChangeReservationRequest;
 import com.example.reservation_service.dto.CreateReservationRequest;
 import com.example.reservation_service.dto.ReservationRequestedMessage;
 import com.example.reservation_service.dto.ReservationResponse;
@@ -78,8 +79,33 @@ public class ReservationService {
     }
 
     @Transactional
-    public void expired(UUID reservationId){
-        findReservation(reservationId).expire();
+    public void expired(UUID reservationId) {
+        Reservation reservation = findReservation(reservationId);
+        if (reservation.getStatus() == ReservationStatus.RESERVED) {
+            reservation.expire();
+        }
+    }
+
+    @Transactional
+    public ReservationResponse requestChange(UUID reservationId, ChangeReservationRequest request){
+        Reservation reservation = findReservation(reservationId);
+        try {
+            reservation.change(request);
+        } catch (IllegalStateException exception) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage());
+        }
+        producer.publish(new ReservationRequestedMessage(reservation));
+        return new ReservationResponse(reservation);
+    }
+
+    @Transactional
+    public void changeAccepted(UUID reservationId){
+        findReservation(reservationId).changeAccepted();
+    }
+
+    @Transactional
+    public void changeRejected(UUID reservationId, UUID ticketInventoryId, Integer quantity){
+        findReservation(reservationId).changeRejected(ticketInventoryId, quantity);
     }
 
     private Reservation findReservation(UUID id) {

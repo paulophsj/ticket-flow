@@ -5,5 +5,7 @@ public enum InventoryReservationStatus {
     REJECTED,
     CONFIRMED,
     RELEASED,
-    EXPIRED
+    EXPIRED,
+    CHANGE_REJECTED,
+    CHANGED
 }

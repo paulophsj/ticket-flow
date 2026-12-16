@@ -7,6 +7,8 @@ import java.util.UUID;
 
 public record InventoryReservationMessage(
         UUID reservationId,
+        UUID ticketInventoryId,
+        Integer quantity,
         InventoryReservationStatus status,
         Instant expiresAt
 ) {
