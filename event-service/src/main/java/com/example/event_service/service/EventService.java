@@ -4,9 +4,9 @@ import com.example.event_service.dto.CreateEventRequest;
 import com.example.event_service.dto.EventResponse;
 import com.example.event_service.dto.UpdateEventRequest;
 import com.example.event_service.model.Event;
-import com.example.event_service.producer.EventProducer;
 import com.example.event_service.repository.EventRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,9 +18,10 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class EventService {
-    private final EventProducer producer;
+    private final ApplicationEventPublisher events;
     private final EventRepository repository;
 
+    @Transactional
     public EventResponse create(CreateEventRequest request){
         Event event = new Event(
                 request.name(),
@@ -33,7 +34,7 @@ public class EventService {
         repository.save(event);
 
         EventResponse response = new EventResponse(event);
-        producer.publish(response);
+        events.publishEvent(response);
         return response;
     }
 
@@ -74,7 +75,7 @@ public class EventService {
 
     private EventResponse publishChange(Event event){
         EventResponse response = new EventResponse(event);
-        producer.publish(response);
+        events.publishEvent(response);
         return response;
     }
 }
