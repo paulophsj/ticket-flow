@@ -32,4 +32,22 @@ public record InventoryReservationResponse(
                 null
         );
     }
+
+    public static InventoryReservationResponse changeRejected(ReservationRequestedMessage request) {
+        return new InventoryReservationResponse(
+                request.reservationId(),
+                request.ticketInventoryId(),
+                request.quantity(),
+                InventoryReservationStatus.CHANGE_REJECTED,
+                null);
+    }
+
+    public static InventoryReservationResponse changed(InventoryReservation reservation) {
+        return new InventoryReservationResponse(
+                reservation.getReservationId(),
+                reservation.getTicketInventory().getId(),
+                reservation.getQuantity(),
+                InventoryReservationStatus.CHANGED,
+                reservation.getExpiresAt());
+    }
 }

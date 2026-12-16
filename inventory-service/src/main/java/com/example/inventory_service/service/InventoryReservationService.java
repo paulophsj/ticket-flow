@@ -69,6 +69,27 @@ public class InventoryReservationService {
                 });
     }
 
+    @Transactional
+    public void change(ReservationRequestedMessage request) {
+        InventoryReservation reservation = reservationRepository
+                .findByReservationIdAndStatus(request.reservationId(), ReservationStatus.RESERVED)
+                .orElse(null);
+
+        TicketInventory newInventory = ticketInventoryRepository
+                .findById(request.ticketInventoryId())
+                .orElse(null);
+
+        if (newInventory == null || reservation == null) return;
+
+        if(reservation.isExpired(Instant.now()) || !reservation.canChangeTo(newInventory, request.quantity())){
+            publish(InventoryReservationResponse.changeRejected(request));
+            return;
+        }
+
+        reservation.changeTo(newInventory, request.quantity());
+        publish(InventoryReservationResponse.changed(reservation));
+    }
+
     private InventoryReservationResponse publish(InventoryReservationResponse response) {
         producer.publish(response);
         return response;

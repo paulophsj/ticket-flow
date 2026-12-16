@@ -6,5 +6,6 @@ public enum ReservationLifecycleStatus {
     REJECTED,
     CONFIRMED,
     CANCELLED,
-    EXPIRED
+    EXPIRED,
+    CHANGE_REQUESTED
 }

@@ -20,6 +20,7 @@ public class ReservationRequestedListener {
         switch (request.status()) {
             case PENDING -> inventoryReservationService.create(request);
             case CANCELLED -> inventoryReservationService.cancel(request.reservationId());
+            case CHANGE_REQUESTED -> inventoryReservationService.change(request);
             default -> { }
         }
     }
