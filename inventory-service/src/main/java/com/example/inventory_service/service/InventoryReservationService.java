@@ -5,10 +5,10 @@ import com.example.inventory_service.dto.InventoryReservationResponse;
 import com.example.inventory_service.enums.ReservationStatus;
 import com.example.inventory_service.model.InventoryReservation;
 import com.example.inventory_service.model.TicketInventory;
-import com.example.inventory_service.producer.InventoryReservationProducer;
 import com.example.inventory_service.repository.InventoryReservationRepository;
 import com.example.inventory_service.repository.TicketInventoryRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +21,7 @@ import java.util.UUID;
 public class InventoryReservationService {
     private final TicketInventoryRepository ticketInventoryRepository;
     private final InventoryReservationRepository reservationRepository;
-    private final InventoryReservationProducer producer;
+    private final ApplicationEventPublisher events;
 
     @Transactional
     public InventoryReservationResponse create(ReservationRequestedMessage request){
@@ -87,7 +87,7 @@ public class InventoryReservationService {
     }
 
     private InventoryReservationResponse publish(InventoryReservationResponse response) {
-        producer.publish(response);
+        events.publishEvent(response);
         return response;
     }
 }
