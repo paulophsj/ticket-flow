@@ -11,6 +11,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 import lombok.AccessLevel;
@@ -94,6 +96,10 @@ public class InventoryReservation extends AuditingEntity {
         ticketInventory.release(quantity);
         ticketInventory.reserve(newQuantity);
         this.quantity = newQuantity;
+    }
+
+    public BigDecimal getAmount() {
+        return ticketInventory.getPrice().multiply(BigDecimal.valueOf(quantity));
     }
 
     public boolean isExpired(Instant now) {
