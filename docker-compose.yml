@@ -245,7 +245,7 @@ services:
     ports:
       - "8085:80"
     volumes:
-      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - event-service
       - inventory-service
