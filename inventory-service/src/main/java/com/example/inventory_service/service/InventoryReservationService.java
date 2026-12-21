@@ -49,6 +49,18 @@ public class InventoryReservationService {
     }
 
     @Transactional
+    public void confirm(UUID reservationId){
+        Instant now = Instant.now();
+
+        reservationRepository.findByReservationIdAndStatus(reservationId, ReservationStatus.RESERVED)
+                .filter(reservation -> !reservation.isExpired(now))
+                .ifPresent(reservation -> {
+                    reservation.confirm(now);
+                    publish(new InventoryReservationResponse(reservation));
+                });
+    }
+
+    @Transactional
     public void cancel(UUID reservationId){
         reservationRepository.findByReservationIdAndStatus(reservationId, ReservationStatus.RESERVED)
                 .ifPresent(reservation -> {
