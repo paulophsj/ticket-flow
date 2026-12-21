@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -36,6 +37,13 @@ public class EventService {
         EventResponse response = new EventResponse(event);
         events.publishEvent(response);
         return response;
+    }
+
+    @Transactional(readOnly = true)
+    public List<EventResponse> findAll(){
+        return repository.findAll().stream()
+                .map(EventResponse::new)
+                .toList();
     }
 
     @Transactional

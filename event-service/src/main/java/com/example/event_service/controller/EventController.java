@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Controller
@@ -27,6 +28,11 @@ public class EventController {
     ){
         EventResponse response = eventService.create(request);
         return new ResponseEntity<EventResponse>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<EventResponse>> findAll(){
+        return ResponseEntity.ok(eventService.findAll());
     }
 
     @PutMapping("/{eventId}")
