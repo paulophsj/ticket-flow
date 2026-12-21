@@ -1,0 +1,11 @@
+$kind: http-request
+description: Cancela o evento. Depois disso, novas reservas e novos estoques para ele são recusados.
+url: "{{eventUrl}}/event/{{eventId}}/cancel"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("status = CANCELLED", () => pm.expect(pm.response.json().status).to.eql("CANCELLED"));
+    language: text/javascript
+order: 1000

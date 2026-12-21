@@ -1,0 +1,22 @@
+$kind: http-request
+description: Cria a reserva como PENDING e pede os ingressos ao inventory.
+url: "{{reservationUrl}}/reservation"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ticketInventoryId": "{{ticketInventoryId}}",
+      "customerEmail": "cliente@teste.com",
+      "quantity": 2
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("status = PENDING", () => pm.expect(pm.response.json().status).to.eql("PENDING"));
+      if (pm.response.code < 300) pm.collectionVariables.set("reservationId", pm.response.json().id);
+    language: text/javascript
+order: 1000

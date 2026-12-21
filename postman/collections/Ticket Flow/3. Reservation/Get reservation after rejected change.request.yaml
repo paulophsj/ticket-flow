@@ -1,0 +1,15 @@
+$kind: http-request
+description: "O inventory recusou: volta para RESERVED e mantém os 5 ingressos."
+url: "{{reservationUrl}}/reservation/{{reservationId}}"
+method: GET
+scripts:
+  - type: beforeRequest
+    code: setTimeout(() => {}, 3000);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("status = RESERVED", () => pm.expect(pm.response.json().status).to.eql("RESERVED"));
+      pm.test("quantity = 5", () => pm.expect(pm.response.json().quantity).to.eql(5));
+    language: text/javascript
+order: 6000

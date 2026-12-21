@@ -1,0 +1,21 @@
+$kind: http-request
+description: Pede mais ingressos do que existem.
+url: "{{reservationUrl}}/reservation"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ticketInventoryId": "{{ticketInventoryId}}",
+      "customerEmail": "cliente@teste.com",
+      "quantity": 100000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      if (pm.response.code < 300) pm.collectionVariables.set("rejectedReservationId", pm.response.json().id);
+    language: text/javascript
+order: 7000

@@ -12,6 +12,7 @@ public class KafkaTopicConfig {
     public static final String INVENTORY_RESERVATION_TOPIC = "inventory-reservation-events";
     public static final String RESERVATION_REQUESTED_TOPIC = "reservation-lifecycle-events";
     public static final String EVENT_TOPIC = "event-lifecycle-events";
+    public static final String PAYMENT_TOPIC = "payment-lifecycle-events";
 
     @Bean
     public NewTopic ticketInventoryTopic() {

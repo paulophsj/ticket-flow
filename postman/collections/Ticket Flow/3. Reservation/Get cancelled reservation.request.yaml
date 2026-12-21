@@ -1,0 +1,14 @@
+$kind: http-request
+description: Depois do RELEASED do inventory, a reserva continua CANCELLED (o release() ignora).
+url: "{{reservationUrl}}/reservation/{{reservationId}}"
+method: GET
+scripts:
+  - type: beforeRequest
+    code: setTimeout(() => {}, 3000);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("status = CANCELLED", () => pm.expect(pm.response.json().status).to.eql("CANCELLED"));
+    language: text/javascript
+order: 11000
