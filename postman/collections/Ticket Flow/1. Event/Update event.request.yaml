@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{eventUrl}}/event/{{eventId}}"
+url: "{{gatewayUrl}}/event/{{eventId}}"
 method: PUT
 headers:
   Content-Type: application/json

@@ -1,6 +1,6 @@
 $kind: http-request
 description: Cancela a reserva RESERVED. O reservation publica CANCELLED, o inventory devolve os ingressos ao estoque e responde RELEASED.
-url: "{{reservationUrl}}/reservation/{{reservationId}}/cancel"
+url: "{{gatewayUrl}}/reservation/{{reservationId}}/cancel"
 method: POST
 scripts:
   - type: afterResponse

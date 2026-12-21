@@ -1,6 +1,6 @@
 $kind: http-request
 description: "Assinatura errada: o servidor recusa com 401."
-url: "{{paymentUrl}}/payment/webhook"
+url: "{{gatewayUrl}}/payment/webhook"
 method: POST
 headers:
   Content-Type: application/json

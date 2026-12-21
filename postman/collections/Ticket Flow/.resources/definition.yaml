@@ -6,15 +6,12 @@ description: |-
 
   A pasta 4 simula o gateway de pagamento. A pasta 5 cancela o evento: rode por último.
 variables:
-  eventUrl: http://localhost:8084
-  inventoryUrl: http://localhost:8080
-  reservationUrl: http://localhost:8082
+  gatewayUrl: http://localhost:8085
   startsAt: ""
   eventId: ""
   ticketInventoryId: ""
   reservationId: ""
   rejectedReservationId: ""
-  paymentUrl: http://localhost:8081
   paymentReservationId: ""
   paymentId: ""
   declinedReservationId: ""

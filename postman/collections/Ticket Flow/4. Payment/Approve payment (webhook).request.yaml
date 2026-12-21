@@ -1,6 +1,6 @@
 $kind: http-request
 description: Gateway avisa que o pagamento foi aprovado.
-url: "{{paymentUrl}}/payment/webhook"
+url: "{{gatewayUrl}}/payment/webhook"
 method: POST
 headers:
   Content-Type: application/json

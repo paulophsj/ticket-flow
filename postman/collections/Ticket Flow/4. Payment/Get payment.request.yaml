@@ -1,6 +1,6 @@
 $kind: http-request
 description: O payment cria o pagamento PENDING quando o inventory reserva.
-url: "{{paymentUrl}}/payment/reservation/{{paymentReservationId}}"
+url: "{{gatewayUrl}}/payment/reservation/{{paymentReservationId}}"
 method: GET
 scripts:
   - type: beforeRequest

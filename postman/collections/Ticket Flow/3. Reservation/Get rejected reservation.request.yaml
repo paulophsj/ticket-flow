@@ -1,6 +1,6 @@
 $kind: http-request
 description: Fica REJECTED. Precisa do inventory com o código que publica a recusa.
-url: "{{reservationUrl}}/reservation/{{rejectedReservationId}}"
+url: "{{gatewayUrl}}/reservation/{{rejectedReservationId}}"
 method: GET
 scripts:
   - type: beforeRequest

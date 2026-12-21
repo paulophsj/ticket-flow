@@ -1,6 +1,6 @@
 $kind: http-request
 description: Pede mais ingressos do que existem. O inventory vai recusar.
-url: "{{reservationUrl}}/reservation/{{reservationId}}"
+url: "{{gatewayUrl}}/reservation/{{reservationId}}"
 method: PUT
 headers:
   Content-Type: application/json

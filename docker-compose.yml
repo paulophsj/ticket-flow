@@ -239,6 +239,20 @@ services:
       retries: 10
       start_period: 30s
 
+  gateway:
+    image: nginx:alpine
+    container_name: gateway
+    ports:
+      - "8085:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - event-service
+      - inventory-service
+      - reservation-service
+      - payment-service
+    restart: always
+
 volumes:
   redis_data:
   postgres_data:
