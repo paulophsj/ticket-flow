@@ -1,0 +1,28 @@
+$kind: http-request
+description: "Assinatura errada: o servidor recusa com 401."
+url: "{{paymentUrl}}/payment/webhook"
+method: POST
+headers:
+  Content-Type: application/json
+  X-Signature: "{{webhookSignature}}"
+body:
+  type: json
+  content: "{{webhookBody}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Simula o gateway: monta o corpo e assina com o segredo compartilhado.
+      const body = JSON.stringify({
+        paymentId: pm.collectionVariables.get("paymentId"),
+        status: "APPROVED"
+      });
+      const secret = pm.variables.get("webhookSecret");
+      const signature = CryptoJS.HmacSHA256(body, secret).toString(CryptoJS.enc.Hex);
+      pm.variables.set("webhookBody", body);
+      // Assinatura errada de propósito: o servidor tem que recusar.
+      pm.variables.set("webhookSignature", signature.replace(/^./, c => c === "0" ? "1" : "0"));
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("Status 401", () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 3000

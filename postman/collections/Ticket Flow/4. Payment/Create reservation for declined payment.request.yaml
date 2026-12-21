@@ -1,0 +1,21 @@
+$kind: http-request
+description: Reserva usada para recusar o pagamento.
+url: "{{reservationUrl}}/reservation"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "ticketInventoryId": "{{ticketInventoryId}}",
+      "customerEmail": "cliente@teste.com",
+      "quantity": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      if (pm.response.code < 300) pm.collectionVariables.set("declinedReservationId", pm.response.json().id);
+    language: text/javascript
+order: 6000

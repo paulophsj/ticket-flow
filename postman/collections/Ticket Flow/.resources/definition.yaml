@@ -1,0 +1,21 @@
+$kind: collection
+description: |-
+  Fluxo atual: criar e publicar evento, liberar ingressos e reservar.
+
+  Rode as pastas na ordem. As esperas de 3 segundos dão tempo para as mensagens do Kafka chegarem ao outro serviço.
+
+  A pasta 4 simula o gateway de pagamento. A pasta 5 cancela o evento: rode por último.
+variables:
+  eventUrl: http://localhost:8084
+  inventoryUrl: http://localhost:8080
+  reservationUrl: http://localhost:8082
+  startsAt: ""
+  eventId: ""
+  ticketInventoryId: ""
+  reservationId: ""
+  rejectedReservationId: ""
+  paymentUrl: http://localhost:8081
+  paymentReservationId: ""
+  paymentId: ""
+  declinedReservationId: ""
+  declinedPaymentId: ""

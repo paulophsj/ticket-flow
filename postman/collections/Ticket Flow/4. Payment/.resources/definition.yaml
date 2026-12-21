@@ -1,0 +1,6 @@
+$kind: collection
+description: |-
+  Simula o gateway de pagamento. O script de cada webhook monta o corpo e gera a assinatura HMAC-SHA256 com a variável webhookSecret, que precisa ser igual ao PAYMENT_WEBHOOK_SECRET do payment-service/.env.
+
+  Rode depois das pastas 1 e 2.
+order: 4000

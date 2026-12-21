@@ -1,0 +1,27 @@
+$kind: http-request
+description: Cria o evento como DRAFT. O startsAt é gerado para daqui a 90 dias.
+url: "{{eventUrl}}/event"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Show X",
+      "description": "Turnê de verão",
+      "venue": "Arena Central",
+      "city": "São Paulo",
+      "startsAt": "{{startsAt}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("startsAt", new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", () => pm.response.to.have.status(201));
+      pm.test("status = DRAFT", () => pm.expect(pm.response.json().status).to.eql("DRAFT"));
+      if (pm.response.code < 300) pm.collectionVariables.set("eventId", pm.response.json().id);
+    language: text/javascript
+order: 1000

@@ -1,0 +1,27 @@
+$kind: http-request
+description: "Pagamento já aprovado: 409."
+url: "{{paymentUrl}}/payment/webhook"
+method: POST
+headers:
+  Content-Type: application/json
+  X-Signature: "{{webhookSignature}}"
+body:
+  type: json
+  content: "{{webhookBody}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Simula o gateway: monta o corpo e assina com o segredo compartilhado.
+      const body = JSON.stringify({
+        paymentId: pm.collectionVariables.get("paymentId"),
+        status: "APPROVED"
+      });
+      const secret = pm.variables.get("webhookSecret");
+      const signature = CryptoJS.HmacSHA256(body, secret).toString(CryptoJS.enc.Hex);
+      pm.variables.set("webhookBody", body);
+      pm.variables.set("webhookSignature", signature);
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("Status 409", () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 5000
