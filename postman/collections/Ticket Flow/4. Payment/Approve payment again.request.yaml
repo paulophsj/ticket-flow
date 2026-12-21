@@ -1,6 +1,6 @@
 $kind: http-request
 description: "Pagamento já aprovado: 409."
-url: "{{paymentUrl}}/payment/webhook"
+url: "{{gatewayUrl}}/payment/webhook"
 method: POST
 headers:
   Content-Type: application/json

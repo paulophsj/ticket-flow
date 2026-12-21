@@ -1,6 +1,6 @@
 $kind: http-request
 description: Cancela o evento. Depois disso, novas reservas e novos estoques para ele são recusados.
-url: "{{eventUrl}}/event/{{eventId}}/cancel"
+url: "{{gatewayUrl}}/event/{{eventId}}/cancel"
 method: POST
 scripts:
   - type: afterResponse

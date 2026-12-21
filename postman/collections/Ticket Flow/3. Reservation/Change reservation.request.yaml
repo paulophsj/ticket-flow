@@ -1,6 +1,6 @@
 $kind: http-request
 description: Pede a mudança de 2 para 5 ingressos. Fica CHANGE_REQUESTED até o inventory responder.
-url: "{{reservationUrl}}/reservation/{{reservationId}}"
+url: "{{gatewayUrl}}/reservation/{{reservationId}}"
 method: PUT
 headers:
   Content-Type: application/json

@@ -1,6 +1,6 @@
 $kind: http-request
 description: Cria o evento como DRAFT. O startsAt é gerado para daqui a 90 dias.
-url: "{{eventUrl}}/event"
+url: "{{gatewayUrl}}/event"
 method: POST
 headers:
   Content-Type: application/json

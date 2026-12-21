@@ -1,6 +1,6 @@
 $kind: http-request
 description: Depois do RELEASED do inventory, a reserva continua CANCELLED (o release() ignora).
-url: "{{reservationUrl}}/reservation/{{reservationId}}"
+url: "{{gatewayUrl}}/reservation/{{reservationId}}"
 method: GET
 scripts:
   - type: beforeRequest

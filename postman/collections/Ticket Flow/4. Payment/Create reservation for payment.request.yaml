@@ -1,6 +1,6 @@
 $kind: http-request
 description: Reserva usada para aprovar o pagamento.
-url: "{{reservationUrl}}/reservation"
+url: "{{gatewayUrl}}/reservation"
 method: POST
 headers:
   Content-Type: application/json

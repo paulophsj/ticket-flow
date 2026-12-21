@@ -1,6 +1,6 @@
 $kind: http-request
 description: Cria a reserva como PENDING e pede os ingressos ao inventory.
-url: "{{reservationUrl}}/reservation"
+url: "{{gatewayUrl}}/reservation"
 method: POST
 headers:
   Content-Type: application/json

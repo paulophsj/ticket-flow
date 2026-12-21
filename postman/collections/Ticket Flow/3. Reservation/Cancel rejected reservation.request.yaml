@@ -1,6 +1,6 @@
 $kind: http-request
 description: "Reserva REJECTED não pode ser cancelada: deve devolver 409."
-url: "{{reservationUrl}}/reservation/{{rejectedReservationId}}/cancel"
+url: "{{gatewayUrl}}/reservation/{{rejectedReservationId}}/cancel"
 method: POST
 scripts:
   - type: afterResponse

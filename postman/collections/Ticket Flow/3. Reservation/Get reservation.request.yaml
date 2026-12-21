@@ -1,6 +1,6 @@
 $kind: http-request
 description: Depois da resposta do inventory, a reserva vira RESERVED, com expiresAt preenchido.
-url: "{{reservationUrl}}/reservation/{{reservationId}}"
+url: "{{gatewayUrl}}/reservation/{{reservationId}}"
 method: GET
 scripts:
   - type: beforeRequest

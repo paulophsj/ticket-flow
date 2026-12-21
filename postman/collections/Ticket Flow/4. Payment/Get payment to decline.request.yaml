@@ -1,6 +1,6 @@
 $kind: http-request
 description: Pagamento PENDING da segunda reserva.
-url: "{{paymentUrl}}/payment/reservation/{{declinedReservationId}}"
+url: "{{gatewayUrl}}/payment/reservation/{{declinedReservationId}}"
 method: GET
 scripts:
   - type: beforeRequest

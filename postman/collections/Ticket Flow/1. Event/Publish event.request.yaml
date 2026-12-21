@@ -1,6 +1,6 @@
 $kind: http-request
 description: Publica o evento. O inventory recebe o id pelo Kafka e passa a aceitar estoque para ele.
-url: "{{eventUrl}}/event/{{eventId}}/publish"
+url: "{{gatewayUrl}}/event/{{eventId}}/publish"
 method: POST
 scripts:
   - type: afterResponse

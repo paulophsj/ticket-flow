@@ -1,6 +1,6 @@
 $kind: http-request
 description: "O inventory recusou: volta para RESERVED e mantém os 5 ingressos."
-url: "{{reservationUrl}}/reservation/{{reservationId}}"
+url: "{{gatewayUrl}}/reservation/{{reservationId}}"
 method: GET
 scripts:
   - type: beforeRequest

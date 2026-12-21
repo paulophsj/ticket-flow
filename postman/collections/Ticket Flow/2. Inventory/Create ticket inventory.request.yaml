@@ -1,6 +1,6 @@
 $kind: http-request
 description: Libera 100 ingressos VIP. Responde 404 se o evento não foi publicado ou foi cancelado.
-url: "{{inventoryUrl}}/ticket-inventories"
+url: "{{gatewayUrl}}/ticket-inventories"
 method: POST
 headers:
   Content-Type: application/json

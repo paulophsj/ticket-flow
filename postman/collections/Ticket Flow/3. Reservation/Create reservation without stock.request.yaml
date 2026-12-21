@@ -1,6 +1,6 @@
 $kind: http-request
 description: Pede mais ingressos do que existem.
-url: "{{reservationUrl}}/reservation"
+url: "{{gatewayUrl}}/reservation"
 method: POST
 headers:
   Content-Type: application/json

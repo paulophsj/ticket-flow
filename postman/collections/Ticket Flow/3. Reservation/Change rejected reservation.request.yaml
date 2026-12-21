@@ -1,6 +1,6 @@
 $kind: http-request
 description: "Só reserva RESERVED pode ser alterada: deve devolver 409."
-url: "{{reservationUrl}}/reservation/{{rejectedReservationId}}"
+url: "{{gatewayUrl}}/reservation/{{rejectedReservationId}}"
 method: PUT
 headers:
   Content-Type: application/json
