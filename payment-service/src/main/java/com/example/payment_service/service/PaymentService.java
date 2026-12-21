@@ -3,6 +3,7 @@ package com.example.payment_service.service;
 import com.example.payment_service.dto.InventoryReservationMessage;
 import com.example.payment_service.dto.PaymentResponse;
 import com.example.payment_service.dto.PaymentWebhookRequest;
+import com.example.payment_service.enums.PaymentStatus;
 import com.example.payment_service.model.Payment;
 import com.example.payment_service.repository.PaymentRepository;
 import lombok.RequiredArgsConstructor;
@@ -36,6 +37,7 @@ public class PaymentService {
     @Transactional
     public void cancel(InventoryReservationMessage message) {
         Payment payment = findPayment(message.reservationId());
+        if (payment.getStatus() != PaymentStatus.PENDING) return;
         payment.cancel();
     }
 
