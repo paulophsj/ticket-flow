@@ -80,7 +80,11 @@ public class Reservation extends AuditingEntity {
     }
 
     public void release() {
-        requireReservedOrChanging("released");
+        if (status != ReservationStatus.RESERVED
+                && status != ReservationStatus.CHANGE_REQUESTED
+                && status != ReservationStatus.CONFIRMED) {
+            throw new IllegalStateException("Only RESERVED, CHANGE_REQUESTED or CONFIRMED reservations can be released");
+        }
         this.status = ReservationStatus.CANCELLED;
     }
 
