@@ -188,6 +188,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+      mailpit:
+        condition: service_healthy
     restart: always
     env_file:
       - ticket-notification-service/.env
@@ -238,6 +240,22 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+
+  mailpit:
+    image: axllent/mailpit:v1.35
+    container_name: mailpit
+    environment:
+      MP_MAX_MESSAGES: 200
+    ports:
+      - "8025:8025"
+    restart: always
+    deploy:
+      resources:
+        reservations:
+          memory: 16M
+        limits:
+          cpus: "0.25"
+          memory: 64M
 
   gateway:
     image: nginx:alpine

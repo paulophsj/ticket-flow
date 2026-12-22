@@ -1,0 +1,15 @@
+$kind: http-request
+description: Lista os e-mails que chegaram no Mailpit, do mais novo para o mais antigo.
+url: "{{mailpitUrl}}/api/v1/messages"
+method: GET
+scripts:
+  - type: beforeRequest
+    code: setTimeout(() => {}, 3000);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("chegou e-mail", () => pm.expect(pm.response.json().messages.length).to.be.above(0));
+      pm.response.json().messages.forEach(m => console.log(m.Subject, "->", m.To.map(t => t.Address).join(", ")));
+    language: text/javascript
+order: 1000

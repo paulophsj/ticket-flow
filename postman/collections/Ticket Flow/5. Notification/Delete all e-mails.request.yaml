@@ -1,0 +1,9 @@
+$kind: http-request
+description: Apaga todos os e-mails do Mailpit, para começar um teste do zero.
+url: "{{mailpitUrl}}/api/v1/messages"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 3000

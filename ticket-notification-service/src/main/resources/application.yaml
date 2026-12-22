@@ -1,14 +1,28 @@
 spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: ticket-notification
+      auto-offset-reset: earliest
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+  mail:
+    host: mailpit
+    port: 1025
   datasource:
     url: jdbc:postgresql://postgres:5432/ticket_flow?currentSchema=ticket-notification
     username: postgres
     password: password
   jpa:
+    hibernate:
+      ddl-auto: validate
     properties:
       hibernate:
-        default_schema: ticket-notification
+        default_schema: "`ticket-notification`"
   flyway:
     enabled: true
     schemas: ticket-notification
     default-schema: ticket-notification
     create-schemas: true
+
+notification:
+  from: no-reply@ticketflow.local
