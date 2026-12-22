@@ -74,6 +74,15 @@ public class TicketInventory extends AuditingEntity {
         reservedQuantity += quantity;
     }
 
+    public void refund(int quantity) {
+        requirePositive(quantity);
+        if (soldQuantity < quantity) {
+            throw new IllegalStateException("Insufficient sold tickets to refund");
+        }
+        soldQuantity -= quantity;
+        availableQuantity += quantity;
+    }
+
     public void confirm(int quantity) {
         requirePositive(quantity);
         if (reservedQuantity < quantity) {
