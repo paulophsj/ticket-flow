@@ -3,6 +3,7 @@ package com.example.event_service.dto;
 import com.example.event_service.enums.EventStatus;
 import com.example.event_service.model.Event;
 
+import java.io.Serializable;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -14,7 +15,7 @@ public record EventResponse(
         String city,
         Instant startsAt,
         EventStatus status
-) {
+) implements Serializable {
     public EventResponse(Event event){
         this(
                 event.getId(),

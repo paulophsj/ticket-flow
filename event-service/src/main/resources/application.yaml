@@ -1,4 +1,7 @@
 spring:
+  cache:
+    redis:
+      time-to-live: 10m
   kafka:
     bootstrap-servers: localhost:9092
     producer:

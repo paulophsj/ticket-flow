@@ -6,6 +6,8 @@ import com.example.event_service.dto.UpdateEventRequest;
 import com.example.event_service.model.Event;
 import com.example.event_service.repository.EventRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -23,6 +25,7 @@ public class EventService {
     private final EventRepository repository;
 
     @Transactional
+    @CacheEvict(value = "events", allEntries = true)
     public EventResponse create(CreateEventRequest request){
         Event event = new Event(
                 request.name(),
@@ -40,6 +43,7 @@ public class EventService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable("events")
     public List<EventResponse> findAll(){
         return repository.findAll().stream()
                 .map(EventResponse::new)
@@ -47,6 +51,7 @@ public class EventService {
     }
 
     @Transactional
+    @CacheEvict(value = "events", allEntries = true)
     public EventResponse update(UUID eventId, UpdateEventRequest request){
         Event event = findEvent(eventId);
 
@@ -63,6 +68,7 @@ public class EventService {
     }
 
     @Transactional
+    @CacheEvict(value = "events", allEntries = true)
     public EventResponse publish(UUID eventId){
         Event event = findEvent(eventId);
         event.publish(Instant.now());
@@ -70,6 +76,7 @@ public class EventService {
     }
 
     @Transactional
+    @CacheEvict(value = "events", allEntries = true)
     public EventResponse cancel(UUID eventId){
         Event event = findEvent(eventId);
         event.cancel(Instant.now());
