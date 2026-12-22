@@ -73,8 +73,11 @@ public class InventoryReservation extends AuditingEntity {
     }
 
     public void release() {
-        requireReserved("released");
-        ticketInventory.release(quantity);
+        switch (status) {
+            case RESERVED -> ticketInventory.release(quantity);
+            case CONFIRMED -> ticketInventory.refund(quantity);
+            default -> throw new IllegalStateException("Only RESERVED or CONFIRMED reservations can be released");
+        }
         status = ReservationStatus.RELEASED;
     }
 

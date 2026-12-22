@@ -35,10 +35,17 @@ public class PaymentService {
     }
 
     @Transactional
-    public void cancel(InventoryReservationMessage message) {
+    public void release(InventoryReservationMessage message) {
         Payment payment = findPayment(message.reservationId());
-        if (payment.getStatus() != PaymentStatus.PENDING) return;
-        payment.cancel();
+
+        switch (payment.getStatus()) {
+            case PENDING -> payment.cancel();
+            case APPROVED -> {
+                payment.refund();
+                events.publishEvent(new PaymentResponse(payment));
+            }
+            default -> { }
+        }
     }
 
     @Transactional(readOnly = true)

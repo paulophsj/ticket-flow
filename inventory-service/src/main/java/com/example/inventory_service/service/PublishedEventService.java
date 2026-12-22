@@ -10,6 +10,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -25,7 +26,8 @@ public class PublishedEventService {
         eventRepository.findById(eventId).ifPresent(PublishedEvent::cancel);
 
         reservationRepository
-                .findByTicketInventoryPublishedEventEventIdAndStatus(eventId, ReservationStatus.RESERVED)
+                .findByTicketInventoryPublishedEventEventIdAndStatusIn(eventId,
+                        List.of(ReservationStatus.RESERVED, ReservationStatus.CONFIRMED))
                 .forEach(reservation -> {
                     reservation.release();
                     events.publishEvent(new InventoryReservationResponse(reservation));
