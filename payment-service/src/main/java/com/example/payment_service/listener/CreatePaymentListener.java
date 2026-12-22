@@ -20,7 +20,7 @@ public class CreatePaymentListener {
         switch (message.status()) {
             case RESERVED -> paymentService.create(message);
             case CHANGED -> paymentService.changeAmount(message);
-            case RELEASED, EXPIRED -> paymentService.cancel(message);
+            case RELEASED, EXPIRED -> paymentService.release(message);
         }
     }
 }
