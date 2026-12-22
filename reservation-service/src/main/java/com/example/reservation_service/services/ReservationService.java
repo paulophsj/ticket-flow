@@ -4,6 +4,7 @@ import com.example.reservation_service.dto.ChangeReservationRequest;
 import com.example.reservation_service.dto.CreateReservationRequest;
 import com.example.reservation_service.dto.ReservationRequestedMessage;
 import com.example.reservation_service.dto.ReservationResponse;
+import com.example.reservation_service.dto.ReservationStatusChangedMessage;
 import com.example.reservation_service.enums.ReservationStatus;
 import com.example.reservation_service.model.Reservation;
 import com.example.reservation_service.repository.ReservationRepository;
@@ -45,17 +46,23 @@ public class ReservationService {
 
     @Transactional
     public void reserve(UUID reservationId, Instant expiresAt) {
-        findReservation(reservationId).reserve(expiresAt);
+        Reservation reservation = findReservation(reservationId);
+        reservation.reserve(expiresAt);
+        publishStatus(reservation);
     }
 
     @Transactional
     public void reject(UUID reservationId) {
-        findReservation(reservationId).reject();
+        Reservation reservation = findReservation(reservationId);
+        reservation.reject();
+        publishStatus(reservation);
     }
 
     @Transactional
     public void confirm(UUID reservationId) {
-        findReservation(reservationId).confirm();
+        Reservation reservation = findReservation(reservationId);
+        reservation.confirm();
+        publishStatus(reservation);
     }
 
     @Transactional
@@ -67,6 +74,7 @@ public class ReservationService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, exception.getMessage());
         }
         events.publishEvent(new ReservationRequestedMessage(reservation));
+        publishStatus(reservation);
         return new ReservationResponse(reservation);
     }
 
@@ -75,6 +83,7 @@ public class ReservationService {
         Reservation reservation = findReservation(reservationId);
         if (reservation.getStatus() != ReservationStatus.CANCELLED) {
             reservation.release();
+            publishStatus(reservation);
         }
     }
 
@@ -84,6 +93,7 @@ public class ReservationService {
         if (reservation.getStatus() == ReservationStatus.RESERVED
                 || reservation.getStatus() == ReservationStatus.CHANGE_REQUESTED) {
             reservation.expire();
+            publishStatus(reservation);
         }
     }
 
@@ -107,6 +117,10 @@ public class ReservationService {
     @Transactional
     public void changeRejected(UUID reservationId, Integer quantity){
         findReservation(reservationId).changeRejected(quantity);
+    }
+
+    private void publishStatus(Reservation reservation) {
+        events.publishEvent(new ReservationStatusChangedMessage(reservation));
     }
 
     private Reservation findReservation(UUID id) {
