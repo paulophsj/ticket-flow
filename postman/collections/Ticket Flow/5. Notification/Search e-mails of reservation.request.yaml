@@ -1,0 +1,13 @@
+$kind: http-request
+description: Busca os e-mails da reserva aprovada na pasta 4. O id da reserva vai no corpo de cada e-mail.
+url: "{{mailpitUrl}}/api/v1/search?query={{paymentReservationId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      const subjects = pm.response.json().messages.map(m => m.Subject);
+      console.log(subjects);
+      pm.test("tem o e-mail de confirmação", () => pm.expect(subjects).to.include("Ingressos confirmados"));
+    language: text/javascript
+order: 2000

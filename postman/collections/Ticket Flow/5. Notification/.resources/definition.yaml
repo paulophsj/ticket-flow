@@ -1,0 +1,6 @@
+$kind: collection
+description: |-
+  E-mails enviados pelo ticket-notification. O Mailpit guarda todos e mostra em http://localhost:8025, sem mandar nada para fora.
+
+  Rode depois das outras pastas. Espere alguns segundos: o e-mail sai depois que a mensagem do Kafka chega.
+order: 5000

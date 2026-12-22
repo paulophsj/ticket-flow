@@ -5,6 +5,8 @@ description: |-
   Rode as pastas na ordem. As esperas de 3 segundos dão tempo para as mensagens do Kafka chegarem ao outro serviço.
 
   A pasta 4 simula o gateway de pagamento. O "Cancel event", na pasta 1, cancela o evento: rode por último, sozinho.
+
+  A pasta 5 mostra os e-mails enviados pelo ticket-notification.
 variables:
   gatewayUrl: http://localhost:8085
   startsAt: ""
