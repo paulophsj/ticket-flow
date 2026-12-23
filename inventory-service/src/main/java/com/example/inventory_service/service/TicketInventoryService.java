@@ -13,6 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class TicketInventoryService {
@@ -37,5 +40,19 @@ public class TicketInventoryService {
         TicketInventoryResponse response = new TicketInventoryResponse(inventory);
         events.publishEvent(response);
         return response;
+    }
+
+    @Transactional(readOnly = true)
+    public List<TicketInventoryResponse> findAll(){
+        return repository.findAll().stream()
+                .map(TicketInventoryResponse::new)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<TicketInventoryResponse> findByEventId(UUID eventId){
+        return repository.findByPublishedEventEventId(eventId).stream()
+                .map(TicketInventoryResponse::new)
+                .toList();
     }
 }

@@ -1,0 +1,12 @@
+$kind: http-request
+description: Lista os estoques de ingressos de um evento. Evento sem estoque devolve lista vazia.
+url: "{{gatewayUrl}}/ticket-inventories/event/{{eventId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("só estoques do evento", () => pm.response.json().forEach(i => pm.expect(i.eventId).to.eql(pm.collectionVariables.get("eventId"))));
+      pm.test("traz o estoque criado", () => pm.expect(pm.response.json().map(i => i.id)).to.include(pm.collectionVariables.get("ticketInventoryId")));
+    language: text/javascript
+order: 3000
