@@ -4,6 +4,7 @@ url: "{{gatewayUrl}}/reservation"
 method: POST
 headers:
   Content-Type: application/json
+  Idempotency-Key: "{{$guid}}"
 body:
   type: json
   content: |-
