@@ -1,0 +1,11 @@
+$kind: http-request
+description: Lista todos os estoques de ingressos, de todos os eventos.
+url: "{{gatewayUrl}}/ticket-inventories"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("traz o estoque criado", () => pm.expect(pm.response.json().map(i => i.id)).to.include(pm.collectionVariables.get("ticketInventoryId")));
+    language: text/javascript
+order: 2000
