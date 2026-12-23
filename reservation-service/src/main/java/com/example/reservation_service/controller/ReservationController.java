@@ -3,6 +3,7 @@ package com.example.reservation_service.controller;
 import com.example.reservation_service.dto.ChangeReservationRequest;
 import com.example.reservation_service.dto.CreateReservationRequest;
 import com.example.reservation_service.dto.ReservationResponse;
+import com.example.reservation_service.services.IdempotencyService;
 import com.example.reservation_service.services.ReservationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,14 +19,18 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ReservationController {
     private final ReservationService service;
+    private final IdempotencyService idempotencyService;
 
     @PostMapping
     public ResponseEntity<ReservationResponse> create(
+            @RequestHeader("Idempotency-Key")
+            String idempotencyKey,
             @RequestBody
             @Valid
             CreateReservationRequest request
     ){
-        return new ResponseEntity<ReservationResponse>(service.create(request), HttpStatus.OK);
+        String key = "idempotency:reservation:" + request.customerEmail() + ":" + idempotencyKey;
+        return new ResponseEntity<ReservationResponse>(idempotencyService.execute(key, () -> service.create(request)), HttpStatus.OK);
     }
 
     @GetMapping("/{reservationId}")
