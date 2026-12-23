@@ -15,12 +15,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class ReservationService {
+    private static final Duration PENDING_TIMEOUT = Duration.ofMinutes(5);
+
     private final ApplicationEventPublisher events;
     private final ReservationRepository repository;
 
@@ -95,6 +98,17 @@ public class ReservationService {
             reservation.expire();
             publishStatus(reservation);
         }
+    }
+
+    @Transactional
+    public void expirePendingReservations() {
+        Instant limit = Instant.now().minus(PENDING_TIMEOUT);
+
+        repository.findByStatusAndCreatedAtBefore(ReservationStatus.PENDING, limit)
+                .forEach(reservation -> {
+                    reservation.expirePending();
+                    publishStatus(reservation);
+                });
     }
 
     @Transactional

@@ -88,6 +88,11 @@ public class Reservation extends AuditingEntity {
         this.status = ReservationStatus.CANCELLED;
     }
 
+    public void expirePending() {
+        requireStatus(ReservationStatus.PENDING, "expired");
+        this.status = ReservationStatus.EXPIRED;
+    }
+
     public void expire() {
         requireReservedOrChanging("expired");
         this.status = ReservationStatus.EXPIRED;
