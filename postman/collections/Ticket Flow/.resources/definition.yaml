@@ -18,3 +18,4 @@ variables:
   paymentId: ""
   declinedReservationId: ""
   declinedPaymentId: ""
+  idempotencyKey: ""
